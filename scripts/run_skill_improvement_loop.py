@@ -310,8 +310,6 @@ def run_llm_review(project_root: Path, skill_name: str, prompt_file: str) -> dic
                     "--output-format",
                     "json",
                     *strategy["extra_args"],
-                    "--max-turns",
-                    "1",
                 ]
                 # For plain-json mode, append schema instructions to the prompt
                 effective_prompt = prompt_text
@@ -650,8 +648,12 @@ def apply_improvement(
                 "gh",
                 "pr",
                 "create",
+                "--repo",
+                "vitalierosescu/claude-trading-skills",
                 "--head",
                 branch_name,
+                "--base",
+                "main",
                 "--title",
                 f"Improve {skill_name} skill (score {pre_score} -> {re_score})",
                 "--body",
